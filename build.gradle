@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.github.derexxd'
-version = '1.0.0.0'
+version = '2.0.0.1'
 
 repositories {
     mavenCentral()
@@ -12,12 +12,17 @@ repositories {
         name = "spigotmc-repo"
         url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
     }
+    maven {
+        name = "codemc-releases"
+        url = "https://repo.codemc.io/repository/maven-releases/"
+    }
 }
 
 dependencies {
     compileOnly("org.spigotmc:spigot-api:1.13.2-R0.1-SNAPSHOT") {
         exclude group: 'net.md-5', module: 'bungeecord-chat'
     }
+    compileOnly("com.github.retrooper:packetevents-spigot:2.7.0")
 }
 
 tasks {

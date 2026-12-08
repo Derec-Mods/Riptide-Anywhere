@@ -1,5 +1,6 @@
 offhand-item: WATER_BUCKET
-charge-ticks: 5
+charge-ticks: 10
+cooldown-ticks: 20
 power-multiplier: 1.0
 riptide-ticks: 20
 riptide-damage: 8.0
