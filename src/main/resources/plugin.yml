@@ -1,0 +1,8 @@
+name: Riptide-Anywhere
+version: '${version}'
+main: io.github.derexxd.riptideanywhere.RiptideAnywhere
+api-version: '1.13'
+prefix: DerexXD
+authors: [ DerexXD ]
+description: Use Riptide anywhere while holding a water bucket or configured item in your off-hand
+website: https://www.derekchen.dev/
