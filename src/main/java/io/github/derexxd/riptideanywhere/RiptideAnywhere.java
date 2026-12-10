@@ -85,10 +85,11 @@ public class RiptideAnywhere extends JavaPlugin implements Listener {
     private void launchRiptide(Player player) {
         Long started = chargeStart.remove(player.getUniqueId());
         if (started == null || System.currentTimeMillis() - started < minChargeMs) return;
-        if (!player.isOnline() || !isHoldingRiptidePair(player)) return;
+        if (!player.isOnline() || player.isInsideVehicle() || !isHoldingRiptidePair(player)) return;
         ItemStack held = player.getInventory().getItemInMainHand();
         int riptide = held.getEnchantmentLevel(Enchantment.RIPTIDE);
         if (riptide <= 0) return;
+        if (held.getItemMeta() instanceof Damageable && held.getType().getMaxDurability() - ((Damageable) held.getItemMeta()).getDamage() <= 1) return;
 
         double speed = 3.0 * ((1.0 + riptide) / 4.0) * powerMultiplier;
         Vector velocity = player.getLocation().getDirection().normalize().multiply(speed);
